@@ -1,0 +1,10 @@
+document.getElementById('btn-perdon').addEventListener('click', function() {
+    const extraText = document.getElementById('more-text');
+    extraText.style.display = 'block';
+    extraText.classList.add('fade-in');
+    
+    // Cambiar el texto del botón
+    this.innerText = "Gracias por leer";
+    this.style.opacity = "0.5";
+    this.disabled = true;
+});

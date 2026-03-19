@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Nicol</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #121216;
+            color: #b0b0bc;
+            font-family: 'serif';
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Cambio a flex-start para que permita scroll */
+            min-height: 100vh;
+            overflow-y: auto; /* Permite scroll vertical si el texto es largo */
+            text-align: center;
+        }
+
+        .capa-oscura {
+            position: fixed; /* Fixed para que no se mueva al hacer scroll */
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 30%, rgba(0,0,0,0.9) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .carta {
+            padding: 40px 20px;
+            z-index: 2;
+            max-width: 90%;
+            margin: auto; /* Centra la carta */
+            animation: aparecer 3s ease-in;
+        }
+
+        h1 {
+            font-weight: 200;
+            letter-spacing: 3px;
+            color: #d1d1d1;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 25px;
+            white-space: pre-line; /* Respeta los saltos de línea que pusiste */
+        }
+
+        #mensaje-oculto {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 2s ease; /* Transición más suave */
+            color: #8e8e9e;
+            font-size: 0.95em;
+            text-align: center;
+            white-space: pre-line; /* Esto es vital para que tus saltos de línea se vean */
+        }
+
+        /* Esta clase es la que se activa al dar clic */
+        #mensaje-oculto.visible {
+            max-height: 2000px; /* Aumentado para que quepa todo el texto largo */
+            opacity: 1;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        button {
+            background: none;
+            border: 1px solid #4f4f5e;
+            color: #a2a2bc;
+            padding: 12px 25px;
+            font-size: 0.9em;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: 0.4s;
+            margin-top: 20px;
+        }
+
+        button:active {
+            background: #2a2a35;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="capa-oscura"></div>
+
+    <div class="carta">
+        <h1>Perdón, Nicol</h1>
+        <p>Escribí esto porque a veces el silencio pesa demasiado y no supe cómo decirte lo mucho que lamento todo...
+        Tal vez sea ridículo hacer esto en una página,
+        pero quiero que sepas que lo hice desde el fondo de mi corazón.</p>
+
+        <div id="mensaje-oculto">
+            "Reconozco mis errores y el daño que he causado. Solo quería que supieras que mi intención nunca fue fallarte.
+            Pero aun así lo hice,
+            te fallé,
+            te dañé,
+            te hice mal,
+            te hice llorar,
+            te hice sentir insuficiente,
+            te hice creer que no confiaba en ti cuando era lo que más hacía, solo que mi ignorancia lo dañó todo.
+            
+            Lo siento mucho,
+            son muchas cosas malas que hice y me arrepiento,
+            pero arrepentirse no cambia nada,
+            son los actos los que lo hacen.
+            
+            Quisiera que me dieras una oportunidad de demostrarte que puedo cambiar,
+            ser mejor para ti,
+            ser esa persona con la cual soñaste todo.
+            Si no lo deseas así...
+            
+            Al menos quedarte y no irte sería el mejor desenlace para mí.
+            
+            Te extraño."
+        </div>
+
+        <button id="miBoton" onclick="mostrarPerdon()">Un último pensamiento</button>
+    </div>
+
+    <script>
+        function mostrarPerdon() {
+            const mensaje = document.getElementById('mensaje-oculto');
+            const boton = document.getElementById('miBoton');
+
+            mensaje.classList.add('visible');
+
+            boton.innerText = "Gracias por leer";
+            boton.style.opacity = "0.4";
+            boton.disabled = true;
+            
+            // Esto hace que la pantalla baje automáticamente para mostrar el nuevo texto
+            setTimeout(() => {
+                mensaje.scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
